@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException, Request
+from redis.exceptions import RedisError
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 router = APIRouter(prefix="/health", tags=["health"])
 
@@ -19,12 +21,12 @@ async def readiness(request: Request):
     try:
         async with request.app.state.db_engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
-    except Exception:
+    except SQLAlchemyError:
         checks["database"] = "unavailable"
 
     try:
         await request.app.state.redis.ping()
-    except Exception:
+    except RedisError:
         checks["redis"] = "unavailable"
 
     if "unavailable" in checks.values():
