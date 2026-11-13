@@ -10,17 +10,18 @@ from app.core.resources import (
 )
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+@asynccontextmanager # a decorator that converts a normal async generator function into an 
+# asynchronous context manager—an object that can be entered and exited using the async with statement.
+async def lifespan(app: FastAPI): 
     app.state.db_engine = create_database_engine()
     app.state.redis = create_redis_client()
 
-    yield
+    yield # stops and yields control to the FastAPI application
 
     await app.state.redis.aclose()
     await app.state.db_engine.dispose()
 
-
+# In FastAPI, the lifespan parameter expects an async context manager
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
@@ -29,7 +30,7 @@ app = FastAPI(
 
 app.include_router(health_router)
 
-
+# root endpoint
 @app.get("/")
 async def root():
     return {
