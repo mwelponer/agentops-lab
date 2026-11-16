@@ -2,15 +2,16 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
-from app.db.models import Document, DocumentChunk
+from app.db.models import Document
 from app.db.session import create_session_factory
 from app.rag.ingestion.service import IngestionService
 
 
+# avoids downloading or executing the real model during database integration tests.
 class FakeEmbeddingService:
     """Deterministic embedding service for integration tests."""
 
@@ -38,10 +39,13 @@ async def test_ingest_document_and_detect_duplicate(ingestion_service):
             transaction = await connection.begin()
 
             try:
-                async with session_factory(
-                    bind=connection,
-                    join_transaction_mode="create_savepoint",
-                ) as session:
+                async with (
+                    session_factory(
+                        bind=connection,
+                        join_transaction_mode="create_savepoint",  # allows the test to roll back all database changes,
+                        # leaving your development database clean
+                    ) as session
+                ):
                     async with session.begin():
                         first_result = await ingestion_service.ingest_text(
                             session,
