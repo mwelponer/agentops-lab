@@ -26,3 +26,6 @@ dev = [
     "pytest-asyncio>=1.4.1.post1",
     "ruff>=0.17.4",
 ]
+
+[tool.ruff.lint]
+ignore = ["B008"]
