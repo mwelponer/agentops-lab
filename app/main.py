@@ -14,22 +14,27 @@ from app.rag.embeddings import EmbeddingService
 from app.rag.ingestion.service import IngestionService
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+@asynccontextmanager # a decorator that converts a normal async generator function into an 
+# asynchronous context manager—an object that can be entered and exited using the async with statement.
+async def lifespan(app: FastAPI): 
     app.state.db_engine = create_database_engine()
     app.state.redis = create_redis_client()
 
+<<<<<<< HEAD
     app.state.session_factory = create_session_factory(app.state.db_engine)
 
     app.state.embedding_service = EmbeddingService()
     app.state.ingestion_service = IngestionService(app.state.embedding_service)
 
     yield
+=======
+    yield # stops and yields control to the FastAPI application
+>>>>>>> cb58699cbd81b70551c3b437771d51c692b1e1ee
 
     await app.state.redis.aclose()
     await app.state.db_engine.dispose()
 
-
+# In FastAPI, the lifespan parameter expects an async context manager
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
@@ -39,7 +44,7 @@ app = FastAPI(
 app.include_router(health_router)
 app.include_router(documents_router)
 
-
+# root endpoint
 @app.get("/")
 async def root():
     return {
