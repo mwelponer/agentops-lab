@@ -43,9 +43,7 @@ async def test_document_ingestion_api():
 
         try:
             async with app.router.lifespan_context(app):
-                app.state.ingestion_service = IngestionService(
-                    FakeEmbeddingService()
-                )
+                app.state.ingestion_service = IngestionService(FakeEmbeddingService())
 
                 async with AsyncClient(
                     transport=ASGITransport(app=app),
@@ -64,9 +62,7 @@ async def test_document_ingestion_api():
 
                     # Use unique content so previous manual tests
                     # cannot affect this test.
-                    content = (
-                        f"AgentOps API integration test {uuid4()}. "
-                    ) * 50
+                    content = (f"AgentOps API integration test {uuid4()}. ") * 50
 
                     payload = {
                         "filename": "api-test.txt",
@@ -98,14 +94,8 @@ async def test_document_ingestion_api():
                     second_data = second_response.json()
 
                     assert second_data["duplicate"] is True
-                    assert (
-                        second_data["document_id"]
-                        == first_data["document_id"]
-                    )
-                    assert (
-                        second_data["chunk_count"]
-                        == first_data["chunk_count"]
-                    )
+                    assert second_data["document_id"] == first_data["document_id"]
+                    assert second_data["chunk_count"] == first_data["chunk_count"]
         finally:
             app.dependency_overrides.pop(get_db_session, None)
             await transaction.rollback()

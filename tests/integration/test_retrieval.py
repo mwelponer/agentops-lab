@@ -68,41 +68,45 @@ async def test_retrieval_ranks_chunks_by_cosine_similarity():
                             status="completed",
                         )
 
-                        session.add_all([
-                            exact_document,
-                            close_document,
-                            unrelated_document,
-                            null_embedding_document,
-                        ])
+                        session.add_all(
+                            [
+                                exact_document,
+                                close_document,
+                                unrelated_document,
+                                null_embedding_document,
+                            ]
+                        )
 
                         await session.flush()
 
-                        session.add_all([
-                            DocumentChunk(
-                                document_id=exact_document.id,
-                                chunk_index=0,
-                                content="Exact semantic match",
-                                embedding=make_vector(1.0),
-                            ),
-                            DocumentChunk(
-                                document_id=close_document.id,
-                                chunk_index=0,
-                                content="Close semantic match",
-                                embedding=make_vector(0.8, 0.6),
-                            ),
-                            DocumentChunk(
-                                document_id=unrelated_document.id,
-                                chunk_index=0,
-                                content="Opposite semantic direction",
-                                embedding=make_vector(-1.0),
-                            ),
-                            DocumentChunk(
-                                document_id=null_embedding_document.id,
-                                chunk_index=0,
-                                content="Embedding not generated yet",
-                                embedding=None,
-                            ),
-                        ])
+                        session.add_all(
+                            [
+                                DocumentChunk(
+                                    document_id=exact_document.id,
+                                    chunk_index=0,
+                                    content="Exact semantic match",
+                                    embedding=make_vector(1.0),
+                                ),
+                                DocumentChunk(
+                                    document_id=close_document.id,
+                                    chunk_index=0,
+                                    content="Close semantic match",
+                                    embedding=make_vector(0.8, 0.6),
+                                ),
+                                DocumentChunk(
+                                    document_id=unrelated_document.id,
+                                    chunk_index=0,
+                                    content="Opposite semantic direction",
+                                    embedding=make_vector(-1.0),
+                                ),
+                                DocumentChunk(
+                                    document_id=null_embedding_document.id,
+                                    chunk_index=0,
+                                    content="Embedding not generated yet",
+                                    embedding=None,
+                                ),
+                            ]
+                        )
 
                     service = RetrievalService(FakeEmbeddingService())
 
