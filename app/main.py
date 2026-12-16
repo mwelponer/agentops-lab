@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
+from app.api.routes.rag import router as rag_router
 from app.core.config import settings
 from app.core.resources import (
     create_database_engine,
@@ -12,6 +13,7 @@ from app.core.resources import (
 from app.db.session import create_session_factory
 from app.rag.embeddings import EmbeddingService
 from app.rag.ingestion.service import IngestionService
+from app.rag.retrieval.service import RetrievalService
 
 
 @asynccontextmanager  # a decorator that converts a normal async generator function into an
@@ -24,6 +26,7 @@ async def lifespan(app: FastAPI):
 
     app.state.embedding_service = EmbeddingService()
     app.state.ingestion_service = IngestionService(app.state.embedding_service)
+    app.state.retrieval_service = RetrievalService(app.state.embedding_service)
 
     yield  # stops and yields control to the FastAPI application
 
@@ -40,6 +43,7 @@ app = FastAPI(
 
 app.include_router(health_router)
 app.include_router(documents_router)
+app.include_router(rag_router)
 
 
 # root endpoint
