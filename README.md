@@ -66,3 +66,8 @@ Completed milestones:
 - **M2.4 — Document ingestion API.** `POST /documents`, including duplicate detection.
 - **M2.5 — Semantic retrieval.** pgvector cosine search over stored chunks.
 - **M2.6 — RAG search API.** `POST /rag/search` returns the nearest chunks with source document and similarity.
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
