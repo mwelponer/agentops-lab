@@ -22,5 +22,7 @@ class Settings(BaseSettings):
 
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
+    embedding_device: str = "cpu"
+
 
 settings = Settings()
