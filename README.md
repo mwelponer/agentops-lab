@@ -57,4 +57,12 @@ http://localhost:8000/docs
 
 ## Project Status
 
-Milestone 1: Foundation and infrastructure.
+Completed milestones:
+
+- **M1 — Foundation.** FastAPI app, Docker Compose (PostgreSQL 16 + pgvector, Redis 7), configuration, health checks, pytest, and Ruff.
+- **M2.1 — Database models and migrations.** `Document` and `DocumentChunk`, 384-dimensional embeddings, HNSW index, Alembic.
+- **M2.2 — Embedding service.** Local Sentence Transformers model, lazy load, batch embeddings, normalized vectors.
+- **M2.3 — Chunking and ingestion.** Overlapping chunks, SHA-256 deduplication, ingestion service with caller-managed transactions.
+- **M2.4 — Document ingestion API.** `POST /documents`, including duplicate detection.
+- **M2.5 — Semantic retrieval.** pgvector cosine search over stored chunks.
+- **M2.6 — RAG search API.** `POST /rag/search` returns the nearest chunks with source document and similarity.
