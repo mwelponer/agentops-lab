@@ -66,6 +66,17 @@ Completed milestones:
 - **M2.4 — Document ingestion API.** `POST /documents`, including duplicate detection.
 - **M2.5 — Semantic retrieval.** pgvector cosine search over stored chunks.
 - **M2.6 — RAG search API.** `POST /rag/search` returns the nearest chunks with source document and similarity.
+- **M3.1 — LLM abstraction.** LiteLLM integration, provider-independent LLMProvider interface, typed chat messages and responses, token usage tracking, and mock-based unit tests.
+- **M3.2 — Workflow state.** Typed LangGraph-compatible RAG workflow state using TypedDict.
+- **M3.3 — Retrieval node.** LangGraph-compatible retrieval node reusing the existing RetrievalService with dependency injection.
+- **M3.4 — Context assembly and generation.** Bounded, source-labelled context assembly, LLM generation node, prompt-injection-aware system instructions, and token usage capture.
+
+In progress:
+
+M3 — Multi-step RAG workflow.
+M3.5 — Answer and citation validation.
+M3.6 — LangGraph orchestration and POST /rag/ask API.
+M3.7 — Integration tests and end-to-end verification.
 
 ## License
 
