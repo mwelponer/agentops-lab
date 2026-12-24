@@ -40,7 +40,6 @@ async def rag_search_api_client():
         async with engine.connect() as connection:
             transaction = await connection.begin()
 
-
             session_factory = async_sessionmaker(
                 bind=connection,
                 class_=AsyncSession,
@@ -56,7 +55,9 @@ async def rag_search_api_client():
 
             try:
                 async with app.router.lifespan_context(app):
-                    app.state.retrieval_service = RetrievalService(FakeEmbeddingService())
+                    app.state.retrieval_service = RetrievalService(
+                        FakeEmbeddingService()
+                    )
 
                     async with AsyncClient(
                         transport=ASGITransport(app=app),

@@ -10,6 +10,7 @@ from app.api.schemas.rag import (
 
 router = APIRouter(prefix="/rag", tags=["rag"])
 
+
 @router.post("/search", response_model=RagSearchResponse)
 async def search_documents(
     payload: RagSearchRequest,
